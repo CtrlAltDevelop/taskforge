@@ -6,11 +6,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:taskforge/core/i18n/l10n_context.dart';
+import 'package:taskforge/l10n/gen/app_localizations.dart';
 import 'package:taskforge/features/automations/application/automations_providers.dart';
 import 'package:taskforge/features/automations/domain/automations.dart';
 import 'package:taskforge/features/automations/presentation/action_cards.dart';
 import 'package:taskforge/features/automations/presentation/condition_editor.dart';
+import 'package:taskforge/features/automations/presentation/rule_canvas.dart';
 import 'package:taskforge/core/ui/tokens/spacing.dart';
+
+/// Below this width the settings panel goes under the canvas, not beside it.
+const _sideBySideFrom = 900.0;
+const _inspectorWidth = 400.0;
+const _canvasHeightStacked = 220.0;
+const _dialogMaxWidth = 1200.0;
+const _dialogHeightShare = 0.9;
 
 /// Opens the builder; returns true when a rule was saved.
 Future<bool?> showRuleBuilder(
@@ -18,20 +27,29 @@ Future<bool?> showRuleBuilder(
   required String projectId,
   Automation? rule,
   bool readOnly = false,
-}) => showDialog<bool>(
-  context: context,
-  builder: (_) => Dialog(
-    insetPadding: MediaQuery.sizeOf(context).width < 600
-        ? EdgeInsets.zero
-        : const EdgeInsets.all(TfSpace.xl),
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 680),
-      child: RuleBuilder(projectId: projectId, rule: rule, readOnly: readOnly),
+}) {
+  final narrow = MediaQuery.sizeOf(context).width < 600;
+  return showDialog<bool>(
+    context: context,
+    builder: (_) => Dialog(
+      insetPadding: narrow ? EdgeInsets.zero : const EdgeInsets.all(TfSpace.xl),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: _dialogMaxWidth,
+          maxHeight: MediaQuery.sizeOf(context).height * _dialogHeightShare,
+        ),
+        child: RuleBuilder(
+          projectId: projectId,
+          rule: rule,
+          readOnly: readOnly,
+        ),
+      ),
     ),
-  ),
-);
+  );
+}
 
-/// The rule as a vertical When, If, Then stack of cards.
+/// The rule as a canvas of connected When, If, Then nodes; the settings of
+/// the node you pick sit beside it.
 class RuleBuilder extends ConsumerStatefulWidget {
   const RuleBuilder({
     super.key,
@@ -48,6 +66,10 @@ class RuleBuilder extends ConsumerStatefulWidget {
   ConsumerState<RuleBuilder> createState() => _RuleBuilderState();
 }
 
+const _whenId = 'when';
+const _ifId = 'if';
+String _thenId(int i) => 'then-$i';
+
 class _RuleBuilderState extends ConsumerState<RuleBuilder> {
   late final _name = TextEditingController();
   final _conditionEditor = GlobalKey<ConditionEditorState>();
@@ -61,6 +83,7 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
   String? _error;
   var _conflict = false;
   var _busy = false;
+  var _selected = _whenId;
 
   bool get _ro => widget.readOnly;
 
@@ -79,6 +102,7 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
     _trigger = d.trigger;
     _actions = [...d.actions];
     _ids = [for (final _ in _actions) _next++];
+    _selected = _whenId;
     _generation++;
   }
 
@@ -103,24 +127,40 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
   void _removeAction(int index) => setState(() {
     _actions = [..._actions]..removeAt(index);
     _ids = [..._ids]..removeAt(index);
+    _selected = _whenId;
   });
 
   void _addAction() => setState(() {
     _actions = [..._actions, const RuleAction()];
     _ids = [..._ids, _next++];
+    _selected = _thenId(_actions.length - 1);
   });
 
-  void _move(int index, int by) {
-    final to = index + by;
-    if (to < 0 || to >= _actions.length) return;
+  void _move(int index, int by) => _moveTo(index, index + by);
+
+  void _moveTo(int from, int to) {
+    if (from == to || [from, to].any((i) => i < 0 || i >= _actions.length)) {
+      return;
+    }
     setState(() {
       final a = [..._actions];
       final i = [..._ids];
-      a.insert(to, a.removeAt(index));
-      i.insert(to, i.removeAt(index));
+      a.insert(to, a.removeAt(from));
+      i.insert(to, i.removeAt(from));
       _actions = a;
       _ids = i;
+      _selected = _thenId(to);
     });
+  }
+
+  /// A node dragged on the canvas: only actions move, by their `then-N` ids.
+  void _reorder(String fromId, String toId) {
+    int? at(String id) => id.startsWith('then-')
+        ? int.tryParse(id.substring('then-'.length))
+        : null;
+    final from = at(fromId);
+    final to = at(toId);
+    if (from != null && to != null) _moveTo(from, to);
   }
 
   Future<void> _save() async {
@@ -179,147 +219,203 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
     });
   }
 
+  List<CanvasNode> _nodes(AppLocalizations l) => [
+    CanvasNode(
+      id: _whenId,
+      kind: CanvasNodeKind.trigger,
+      badge: l.grpGWhen,
+      title: _trigger.type.labelIn(l),
+      subtitle: _trigger.toStatus.isNotEmpty
+          ? _trigger.toStatus
+          : _trigger.field,
+      icon: TfIcons.active,
+    ),
+    CanvasNode(
+      id: _ifId,
+      kind: CanvasNodeKind.condition,
+      badge: l.grpGIfOptional,
+      title: _condition.isEmpty ? l.grpGNone : _condition,
+      icon: TfIcons.filter,
+    ),
+    for (final (i, a) in _actions.indexed)
+      CanvasNode(
+        id: _thenId(i),
+        kind: CanvasNodeKind.action,
+        badge: i == 0 ? l.grpGThen : l.grpGAndThen,
+        title: a.type.labelIn(l),
+        subtitle: a.text.isNotEmpty ? a.text : a.url,
+        icon: TfIcons.send,
+        movable: true,
+      ),
+  ];
+
+  Widget _canvas(AppLocalizations l) {
+    final full = _actions.length >= maxActionsPerRule;
+    return RuleCanvas(
+      nodes: _nodes(l),
+      selectedId: _selected,
+      onSelect: (id) => setState(() => _selected = id),
+      addLabel: _ro
+          ? null
+          : (full ? l.grpGActionLimit(maxActionsPerRule) : l.grpGAddAction),
+      onAdd: full ? null : _addAction,
+      onReorder: _ro ? null : _reorder,
+    );
+  }
+
+  /// The settings of the picked node. The condition editor stays built (just
+  /// hidden) so it can still check its text when the rule is saved.
+  Widget _inspector(AppLocalizations l, Lookups lookups) {
+    final thenIndex = _selected.startsWith('then-')
+        ? int.tryParse(_selected.substring('then-'.length))
+        : null;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(TfSpace.lg),
+      child: Column(
+        key: ValueKey(_generation),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_selected == _whenId)
+            _Section(
+              keyName: 'when',
+              label: l.grpGWhen,
+              child: TriggerEditor(
+                trigger: _trigger,
+                lookups: lookups,
+                enabled: !_ro,
+                onChanged: (t) => setState(() => _trigger = t),
+              ),
+            ),
+          Offstage(
+            offstage: _selected != _ifId,
+            child: _Section(
+              keyName: 'if',
+              label: l.grpGIfOptional,
+              child: ConditionEditor(
+                key: _conditionEditor,
+                projectId: widget.projectId,
+                initial: _condition,
+                readOnly: _ro,
+                onChanged: (t) => setState(() => _condition = t),
+              ),
+            ),
+          ),
+          if (thenIndex != null && thenIndex < _actions.length)
+            _Section(
+              key: ValueKey('card-${_ids[thenIndex]}'),
+              keyName: _thenId(thenIndex),
+              label: thenIndex == 0 ? l.grpGThen : l.grpGAndThen,
+              trailing: _ro
+                  ? null
+                  : _CardTools(
+                      index: thenIndex,
+                      count: _actions.length,
+                      onMove: (by) => _move(thenIndex, by),
+                      onRemove: () => _removeAction(thenIndex),
+                    ),
+              child: ActionEditor(
+                action: _actions[thenIndex],
+                lookups: lookups,
+                enabled: !_ro,
+                onChanged: (x) => _setAction(thenIndex, x),
+              ),
+            ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: TfSpace.md),
+              child: Text(
+                _error!,
+                key: const Key('rule-error'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          if (_conflict)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TfButton(
+                key: const Key('rule-reload'),
+                label: l.grpGLoadLatest,
+                variant: TfButtonVariant.ghost,
+                onPressed: _reload,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final lookups = ref.watch(lookupsProvider(widget.projectId));
     final theme = Theme.of(context);
     final title = _ro
-        ? context.l10n.grpGRule
-        : (_rule == null
-              ? context.l10n.grpGNewAutomation
-              : context.l10n.grpGEditAutomation);
+        ? l.grpGRule
+        : (_rule == null ? l.grpGNewAutomation : l.grpGEditAutomation);
+    final sideBySide = MediaQuery.sizeOf(context).width >= _sideBySideFrom;
+    final inspector = _inspector(l, lookups);
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
             20,
             TfSpace.lg,
             TfSpace.sm,
-            0,
+            TfSpace.sm,
           ),
           child: Row(
             children: [
-              Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
-              TfIconButton(
-                key: const Key('rule-close'),
-                icon: TfIcons.close,
-                tooltip: context.l10n.grpGClose,
-                onPressed: () => Navigator.of(context).pop(false),
-              ),
-            ],
-          ),
-        ),
-        Flexible(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(TfSpace.lg),
-            child: Column(
-              key: ValueKey(_generation),
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (_rule?.wasSwitchedOffByServer ?? false)
-                  DisabledBanner(reason: _rule!.disabledReason),
-                const SizedBox(height: TfSpace.md),
-                TextField(
+              Text(title, style: theme.textTheme.titleLarge),
+              const SizedBox(width: TfSpace.lg),
+              Expanded(
+                child: TextField(
                   key: const Key('rule-name'),
                   controller: _name,
                   readOnly: _ro,
                   maxLength: maxAutomationName,
                   decoration: InputDecoration(
-                    labelText: context.l10n.grpGName,
+                    labelText: l.grpGName,
+                    counterText: '',
+                    isDense: true,
                     border: const OutlineInputBorder(),
                   ),
                 ),
-                const SizedBox(height: TfSpace.md),
-                _Section(
-                  keyName: 'when',
-                  label: context.l10n.grpGWhen,
-                  child: TriggerEditor(
-                    trigger: _trigger,
-                    lookups: lookups,
-                    enabled: !_ro,
-                    onChanged: (t) => setState(() => _trigger = t),
-                  ),
-                ),
-                const _Arrow(),
-                _Section(
-                  keyName: 'if',
-                  label: context.l10n.grpGIfOptional,
-                  child: ConditionEditor(
-                    key: _conditionEditor,
-                    projectId: widget.projectId,
-                    initial: _condition,
-                    readOnly: _ro,
-                    onChanged: (t) => setState(() => _condition = t),
-                  ),
-                ),
-                const _Arrow(),
-                for (final (i, a) in _actions.indexed) ...[
-                  _Section(
-                    key: ValueKey('card-${_ids[i]}'),
-                    keyName: 'then-$i',
-                    label: i == 0
-                        ? context.l10n.grpGThen
-                        : context.l10n.grpGAndThen,
-                    trailing: _ro
-                        ? null
-                        : _CardTools(
-                            index: i,
-                            count: _actions.length,
-                            onMove: (by) => _move(i, by),
-                            onRemove: () => _removeAction(i),
-                          ),
-                    child: ActionEditor(
-                      action: a,
-                      lookups: lookups,
-                      enabled: !_ro,
-                      onChanged: (x) => _setAction(i, x),
-                    ),
-                  ),
-                  const SizedBox(height: TfSpace.sm),
-                ],
-                if (!_ro)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TfButton(
-                      key: const Key('add-action'),
-                      label: _actions.length >= maxActionsPerRule
-                          ? context.l10n.grpGActionLimit(maxActionsPerRule)
-                          : context.l10n.grpGAddAction,
-                      icon: TfIcons.plus,
-                      onPressed: _actions.length >= maxActionsPerRule
-                          ? null
-                          : _addAction,
-                    ),
-                  ),
-                if (_error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: TfSpace.md),
-                    child: Text(
-                      _error!,
-                      key: const Key('rule-error'),
-                      style: TextStyle(color: theme.colorScheme.error),
-                    ),
-                  ),
-                if (_conflict)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TfButton(
-                      key: const Key('rule-reload'),
-                      label: context.l10n.grpGLoadLatest,
-                      variant: TfButtonVariant.ghost,
-                      onPressed: _reload,
-                    ),
-                  ),
-              ],
-            ),
+              ),
+              TfIconButton(
+                key: const Key('rule-close'),
+                icon: TfIcons.close,
+                tooltip: l.grpGClose,
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+            ],
           ),
+        ),
+        if (_rule?.wasSwitchedOffByServer ?? false)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: TfSpace.lg),
+            child: DisabledBanner(reason: _rule!.disabledReason),
+          ),
+        Expanded(
+          child: sideBySide
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _canvas(l)),
+                    SizedBox(width: _inspectorWidth, child: inspector),
+                  ],
+                )
+              : Column(
+                  children: [
+                    SizedBox(height: _canvasHeightStacked, child: _canvas(l)),
+                    Expanded(child: inspector),
+                  ],
+                ),
         ),
         if (!_ro)
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
               TfSpace.lg,
-              0,
+              TfSpace.md,
               TfSpace.lg,
               TfSpace.md,
             ),
@@ -327,7 +423,7 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TfButton(
-                  label: context.l10n.grpGCancel,
+                  label: l.grpGCancel,
                   variant: TfButtonVariant.ghost,
                   onPressed: _busy
                       ? null
@@ -336,9 +432,7 @@ class _RuleBuilderState extends ConsumerState<RuleBuilder> {
                 const SizedBox(width: TfSpace.sm),
                 TfButton(
                   key: const Key('rule-save'),
-                  label: _rule == null
-                      ? context.l10n.grpGCreate
-                      : context.l10n.grpGSave,
+                  label: _rule == null ? l.grpGCreate : l.grpGSave,
                   variant: TfButtonVariant.primary,
                   onPressed: _busy ? null : _save,
                 ),
@@ -436,16 +530,6 @@ class _CardTools extends StatelessWidget {
         onPressed: onRemove,
       ),
     ],
-  );
-}
-
-class _Arrow extends StatelessWidget {
-  const _Arrow();
-
-  @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.only(top: TfSpace.xs),
-    child: TfIcon(TfIcons.arrowDown, size: 20),
   );
 }
 
