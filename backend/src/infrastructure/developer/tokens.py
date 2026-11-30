@@ -49,7 +49,7 @@ def _split(raw: str) -> str | None:
     return f"{parts[0]}_{parts[1]}"
 
 
-def find(raw: str) -> "ApiToken | None":
+def find(raw: str) -> ApiToken | None:
     """The live token ``raw`` is the secret of, or ``None`` (the same for every reason)."""
     from infrastructure.developer.models import ApiToken
 
@@ -66,7 +66,7 @@ def find(raw: str) -> "ApiToken | None":
     return token
 
 
-def _within_rate(token: "ApiToken") -> bool:
+def _within_rate(token: ApiToken) -> bool:
     limit = settings.DEVELOPER_TOKEN_RATE_PER_MINUTE
     if limit <= 0:
         return True
@@ -80,7 +80,7 @@ def _within_rate(token: "ApiToken") -> bool:
     return used <= limit
 
 
-def _touch(token: "ApiToken") -> None:
+def _touch(token: ApiToken) -> None:
     from infrastructure.developer.models import ApiToken
 
     now = timezone.now()

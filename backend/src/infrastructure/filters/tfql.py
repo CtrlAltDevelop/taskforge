@@ -126,12 +126,12 @@ class Cmp:
 @dataclass(frozen=True, slots=True)
 class Group:
     op: str  # and | or
-    args: tuple["Node", ...]
+    args: tuple[Node, ...]
 
 
 @dataclass(frozen=True, slots=True)
 class Not:
-    arg: "Node"
+    arg: Node
 
 
 Node = Cmp | Group | Not
