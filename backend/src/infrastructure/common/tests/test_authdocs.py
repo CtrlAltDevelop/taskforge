@@ -62,7 +62,7 @@ def test_every_app_this_project_ships_is_one_of_them() -> None:
 def test_every_page_carries_every_generated_section(section: str) -> None:
     """A page missing a block would silently document three things out of four."""
     without = [
-        str(app.path.relative_to(DOCS))
+        app.path.relative_to(DOCS).as_posix()
         for app in documented_apps(DOCS)
         if f"<!-- generated:{section} -->" not in app.path.read_text(encoding="utf-8")
     ]
@@ -81,7 +81,7 @@ def test_every_page_says_more_than_the_generator_wrote() -> None:
             start, end = text.index(opening), text.index(closing) + len(closing)
             text = text[:start] + text[end:]
         if len(text.split()) < 120:
-            thin.append(str(app.path.relative_to(DOCS)))
+            thin.append(app.path.relative_to(DOCS).as_posix())
 
     assert thin == []
 
