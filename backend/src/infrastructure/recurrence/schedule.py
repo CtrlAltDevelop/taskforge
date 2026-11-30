@@ -15,7 +15,7 @@ MAX_LEAD_DAYS: Final = 30
 def zone(name: str) -> ZoneInfo:
     try:
         return ZoneInfo(name or "UTC")
-    except (ZoneInfoNotFoundError, ValueError, OSError):
+    except ZoneInfoNotFoundError, ValueError, OSError:
         raise ApiError("Unknown time zone.") from None
 
 

@@ -127,7 +127,7 @@ def clean_points(value: str) -> Decimal | None:
         return None
     try:
         points = Decimal(value).quantize(Decimal("0.01"))
-    except (InvalidOperation, ValueError):
+    except InvalidOperation, ValueError:
         raise ApiError("The points must be a number.") from None
     if not points.is_finite() or not 0 <= points <= POINTS_MAX:
         raise ApiError("The points must be between 0 and 9999.99.")

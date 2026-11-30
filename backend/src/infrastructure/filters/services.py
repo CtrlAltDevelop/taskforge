@@ -78,7 +78,7 @@ def validate(
     cat = _catalogue(actor, workspace, project_id)
     try:
         ast = json.loads(ast_json) if ast_json else None
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         return Checked(errors=(QueryError("The filter is not JSON.", 0, 1),))
     return check(cat, text, ast)
 
@@ -356,7 +356,7 @@ def save(
 def validate_catalogue(cat: Catalogue, text: str, ast_json: str) -> Checked:
     try:
         ast = json.loads(ast_json) if ast_json else None
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ApiError("The filter is not JSON.", title=ResponseTitle.FILTER_INVALID) from None
     checked = check(cat, text, ast)
     if checked.errors:

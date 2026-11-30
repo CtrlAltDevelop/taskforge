@@ -110,7 +110,7 @@ def _json(raw: str, what: str) -> Any:
         return {}
     try:
         return json.loads(raw)
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise config.invalid(f"{what} is not JSON.") from None
 
 

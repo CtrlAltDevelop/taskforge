@@ -118,7 +118,7 @@ def _lookup(host: str, port: int) -> list[Any]:
     def work() -> None:
         try:
             box.append(socket.getaddrinfo(host, port, type=socket.SOCK_STREAM))
-        except (OSError, UnicodeError):
+        except OSError, UnicodeError:
             box.append(None)
 
     thread = threading.Thread(target=work, name="automations-dns", daemon=True)

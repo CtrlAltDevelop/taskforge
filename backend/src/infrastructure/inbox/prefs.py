@@ -109,7 +109,7 @@ def set_settings(
         if len(timezone) > 64:
             raise ValueError("too long")
         ZoneInfo(timezone)
-    except (ZoneInfoNotFoundError, ValueError, OSError):
+    except ZoneInfoNotFoundError, ValueError, OSError:
         raise ApiError("That is not a time zone (try Europe/Paris).") from None
     if not 0 <= digest_hour <= 23:
         raise ApiError("The digest hour is 0 to 23.")

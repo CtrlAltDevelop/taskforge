@@ -27,7 +27,7 @@ def verify(secret: str, header: str, body: bytes, *, now: float | None = None) -
     try:
         timestamp = int(parts["t"])
         given = parts["v1"]
-    except (KeyError, ValueError):
+    except KeyError, ValueError:
         return False
     if abs((time.time() if now is None else now) - timestamp) > TOLERANCE_SECONDS:
         return False

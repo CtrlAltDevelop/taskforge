@@ -88,7 +88,7 @@ def _uuid(raw: Any) -> uuid.UUID:
 def _decimal(raw: Any, name: str) -> Decimal:
     try:
         value = Decimal(str(raw).strip())
-    except (InvalidOperation, ValueError):
+    except InvalidOperation, ValueError:
         raise invalid(f"{name} must be a number.") from None
     if not value.is_finite() or abs(value) >= Decimal(10) ** 13:
         raise invalid(f"{name} is out of range.")

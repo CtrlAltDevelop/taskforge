@@ -402,7 +402,7 @@ def _task_in_project(task_id: str, project_id: str) -> bool:
         return Task.objects.filter(
             pk=task_id, project_id=project_id, deleted_at__isnull=True
         ).exists()
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return False
 
 

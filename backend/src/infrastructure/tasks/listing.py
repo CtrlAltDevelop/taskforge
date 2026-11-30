@@ -212,7 +212,7 @@ class Plan:
                 None if v is None else _LOADERS[k.kind](v)
                 for v, k in zip(raw, self.keys, strict=True)
             ]
-        except (ValueError, TypeError, KeyError, binascii.Error, InvalidOperation):
+        except ValueError, TypeError, KeyError, binascii.Error, InvalidOperation:
             raise refused("That cursor is not valid for this list.") from None
         return values, number
 

@@ -72,7 +72,7 @@ def read_unsubscribe_token(token: str) -> tuple[str, str] | None:
             token, salt=UNSUBSCRIBE_SALT, max_age=settings.INBOX_UNSUBSCRIBE_DAYS * 86400
         )
         return str(payload["u"]), str(payload["k"])
-    except (signing.BadSignature, KeyError, TypeError):
+    except signing.BadSignature, KeyError, TypeError:
         return None
 
 

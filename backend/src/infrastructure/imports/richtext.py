@@ -381,7 +381,7 @@ def to_doc(text: str, fmt: str = "text") -> dict[str, Any]:
     if fmt in ("adf", "doc"):
         try:
             loaded = json.loads(text)
-        except (ValueError, RecursionError):
+        except ValueError, RecursionError:
             return to_doc(text, "text")
         if not isinstance(loaded, dict):
             return {}

@@ -119,7 +119,7 @@ def _condition(project: Project, text: str, ast_json: str) -> dict[str, Any]:
         return {}
     try:
         ast = json.loads(ast_json) if ast_json else None
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise spec.bad("The condition is not JSON.") from None
     checked = filter_services.check(Catalogue(project), text, ast)
     if checked.errors:

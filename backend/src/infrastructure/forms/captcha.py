@@ -49,7 +49,7 @@ class _SiteVerify:
         try:
             with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as answer:  # noqa: S310
                 return bool(json.loads(answer.read(65536)).get("success"))
-        except (OSError, ValueError):
+        except OSError, ValueError:
             logger.warning("%s verification could not be completed", self.provider)
             return False  # fail closed: a visitor retries, a bot gains nothing
 

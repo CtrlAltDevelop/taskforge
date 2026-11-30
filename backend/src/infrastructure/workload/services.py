@@ -159,7 +159,7 @@ def get_capacity(actor: Any, workspace: Workspace, user_id: str = "") -> list[Ca
 def _hours(raw: Any) -> Decimal:
     try:
         value = Decimal(str(raw).strip())
-    except (InvalidOperation, ValueError):
+    except InvalidOperation, ValueError:
         raise invalid("Hours per day must be a number.") from None
     if not value.is_finite() or not Decimal(0) <= value <= Decimal(24):
         raise invalid("Hours per day is between 0 and 24.")

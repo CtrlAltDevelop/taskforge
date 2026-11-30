@@ -160,7 +160,7 @@ def clean(value: str, *, allow_broadcast: bool = False, max_bytes: int = MAX_BYT
         raise invalid(f"A message can be at most {max_bytes // 1024} KB.")
     try:
         document = json.loads(value)
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise invalid("The comment must be valid JSON.") from None
     if not isinstance(document, dict) or document.get("type") != "doc":
         raise invalid('The comment must be a {"type": "doc"} document.')

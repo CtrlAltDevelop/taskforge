@@ -68,7 +68,7 @@ def job_message(job: ImportJob) -> Any:
 def _mapping(raw: str) -> dict[str, Any]:
     try:
         loaded = json.loads(raw)
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ApiError("The mapping is not JSON.", status=400) from None
     if not isinstance(loaded, dict):
         raise ApiError("The mapping must be an object.", status=400)
