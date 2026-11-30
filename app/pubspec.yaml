@@ -71,7 +71,7 @@ dependencies:
   dpop_client: ^2.3.0
   safe_json_cast: ^1.3.0
   ohlcv_chart: ^3.2.0
-  lucide_icons_flutter: ^4.0.3
+  lucide_icons_flutter: ^4.0.5
   flutter_svg: ^2.5.0
 dev_dependencies:
   flutter_test:
