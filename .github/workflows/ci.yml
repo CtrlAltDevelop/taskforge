@@ -18,7 +18,7 @@ jobs:
       contents: read
     with:
       working-directory: backend
-      python-version: "3.13"
+      python-version: "3.15"
       install: uv venv && uv pip install -e '.[dev]'
       timeout-minutes: 10
       env: |
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
           cache: pip
       - run: python -m pip install -e '.[dev]'
       - run: make check
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
           cache: pip
       - run: python -m pip install -e '.[dev]'
       - run: make -f Makefile test-postgres
@@ -250,7 +250,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Find the previous release tag
         id: previous
         run: |

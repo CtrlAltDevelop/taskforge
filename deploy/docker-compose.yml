@@ -37,7 +37,7 @@ services:
   # Optional (`docker compose --profile workers up`): the same code as the API, in Celery roles.
   worker:
     profiles: ["workers"]
-    image: python:3.12-slim
+    image: python:3.15-slim
     working_dir: /app/src
     volumes: ["../backend:/app"]
     command: sh -c "pip install -q -e /app && celery -A config worker -l info"
@@ -49,7 +49,7 @@ services:
     depends_on: [postgres, redis]
   beat:
     profiles: ["workers"]
-    image: python:3.12-slim
+    image: python:3.15-slim
     working_dir: /app/src
     volumes: ["../backend:/app"]
     command: sh -c "pip install -q -e /app && celery -A config beat -l info"

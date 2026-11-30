@@ -1,7 +1,7 @@
 # One image for every backend role (ASGI API, gRPC, Celery worker, beat, migrate): the command
 # differs, the code does not. Build from the repository root so VERSION is in the context:
 #   docker build -f backend/Dockerfile --build-arg COMMIT=$(git rev-parse HEAD) -t taskforge-backend .
-FROM python:3.13-slim AS base
+FROM python:3.15-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     DJANGO_SETTINGS_MODULE=config.settings.production
 WORKDIR /app
