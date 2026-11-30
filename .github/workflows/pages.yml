@@ -4,11 +4,11 @@ name: Pages
 # branch. It runs only when main changes (or by hand). The github-pages
 # environment allows deployments from main only.
 on:
-  pull_request_target:
-    types: [closed]
+  pull_request:
     branches: [main]
-    paths: ["landing/**", ".github/workflows/pages.yml"]
-  workflow_dispatch:
+    paths:
+      - 'landing/**'
+      - '.github/workflows/pages.yml'
 
 permissions:
   contents: read
