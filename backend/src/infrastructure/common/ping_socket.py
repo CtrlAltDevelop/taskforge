@@ -21,7 +21,7 @@ def _reply_to(event: dict[str, Any]) -> dict[str, str]:
         if frame.get("type") == "ping":
             return {"type": "pong"}
         return {"type": "error", "detail": "unknown frame"}
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         return {"type": "error", "detail": "frames must be JSON objects"}
 
 

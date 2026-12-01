@@ -61,7 +61,7 @@ def _prepare(
         return NOTHING
     try:
         raw = json.loads(filter_ast)
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ApiError("The filter is not JSON.", title=ResponseTitle.FILTER_INVALID) from None
     cat = make_catalogue()
     try:

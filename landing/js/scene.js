@@ -2,7 +2,7 @@
 // timeline, chart and sphere layouts, a forge anvil with sparks, hover and drag.
 
 import * as THREE from 'three';
-import { N, CARDS, LAYOUTS } from './layouts.js';
+import { N, CARDS, LAYOUTS, MUTED } from './layouts.js';
 import { createDust, createSparks } from './particles.js';
 
 // status colours (to do, in progress, in review, done), ember accent, muted tile
@@ -111,7 +111,8 @@ export function createScene(canvas, { reduceMotion, onHover }) {
     const W = H * camera.aspect;
     const mode = view.w < WIDE ? 'top' : place; // narrow screens: scene above the text
     const area = {
-      side: { w: W * 0.56, h: H * 0.86, x: W * 0.21, y: 0 },
+      // right half only: clear of the text column (46vw) and the page rail (~4vw)
+      side: { w: W * 0.42, h: H * 0.8, x: W * 0.215, y: 0 },
       center: { w: W * 0.9, h: H * 0.52, x: 0, y: H * 0.2 },
       top: { w: W * 0.96, h: H * 0.44, x: 0, y: H * 0.24 },
     }[mode];
@@ -172,7 +173,8 @@ export function createScene(canvas, { reduceMotion, onHover }) {
     if (!pointer.inside || forgeNow > 0.5) return -1;
     raycaster.setFromCamera(pointer.ndc, camera);
     const hit = raycaster.intersectObject(mesh)[0];
-    return hit && hit.instanceId !== undefined && S[hit.instanceId * 2] > 0.2 ? hit.instanceId : -1;
+    // backdrop tiles (muted slot) are scenery: hovering one pops it into the cards and z-fights
+    return hit && hit.instanceId !== undefined && S[hit.instanceId * 2] > 0.2 && slot[hit.instanceId] !== MUTED ? hit.instanceId : -1;
   }
 
   // ---- frame ----------------------------------------------------------------

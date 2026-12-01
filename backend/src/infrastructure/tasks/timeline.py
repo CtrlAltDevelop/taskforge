@@ -63,7 +63,7 @@ def _holidays(raw: list[Any]) -> list[str]:
         raise ApiError(f"At most {MAX_HOLIDAYS} holidays.")
     try:
         return sorted({date.fromisoformat(h).isoformat() for h in raw})
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise ApiError("A holiday is a date like 2026-12-25.") from None
 
 

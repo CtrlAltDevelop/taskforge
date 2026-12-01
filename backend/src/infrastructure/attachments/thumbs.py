@@ -102,7 +102,7 @@ def make_isolated(path: Path, mime: str) -> bytes | None:
             check=False,
             preexec_fn=_limit,  # noqa: PLW1509
         )
-    except (subprocess.SubprocessError, OSError):  # a timeout, or the child failing to start
+    except subprocess.SubprocessError, OSError:  # a timeout, or the child failing to start
         logger.warning("thumbnail worker failed for %s", path.name)
         return None
     return done.stdout or None if done.returncode == 0 else None

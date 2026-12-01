@@ -245,7 +245,7 @@ def make_fields(run: Run, definitions: list[dict[str, Any]]) -> None:
                     options=options,
                     position=FieldDefinition.objects.filter(project=project).count(),
                 )
-            except (ApiError, ValueError):
+            except ApiError, ValueError:
                 continue
             ref(run, "field", f"{project.pk}:{found.name}", found.pk)
         run.fields[found.name] = found

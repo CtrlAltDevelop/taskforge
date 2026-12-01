@@ -236,7 +236,7 @@ class _Spool:
         self._raw = tempfile.TemporaryFile()  # noqa: SIM115 -- closed in __exit__
         self.text = io.TextIOWrapper(self._raw, encoding="utf-8", newline="", write_through=True)
 
-    def __enter__(self) -> "_Spool":
+    def __enter__(self) -> _Spool:
         return self
 
     def __exit__(self, *_: object) -> None:

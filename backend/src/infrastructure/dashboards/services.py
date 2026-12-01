@@ -225,7 +225,7 @@ def _layout(raw: Any, widget_ids: list[str]) -> list[dict[str, Any]]:
         try:
             wid = str(cell["widget_id"])
             x, y, w, h = int(cell["x"]), int(cell["y"]), int(cell["w"]), int(cell["h"])
-        except (KeyError, TypeError, ValueError):
+        except KeyError, TypeError, ValueError:
             raise cfg.invalid("A layout cell is {widget_id, x, y, w, h}.") from None
         if wid not in widget_ids or wid in placed:
             raise cfg.invalid("The layout names a widget twice or one that is not there.")

@@ -67,7 +67,7 @@ def _tfql(value: Any) -> str:
 def _int(value: Any, default: int, low: int, high: int, what: str) -> int:
     try:
         number = int(value) if value not in (None, "") else default
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise invalid(f"{what} must be a whole number.") from None
     if not low <= number <= high:
         raise invalid(f"{what} must be between {low} and {high}.")

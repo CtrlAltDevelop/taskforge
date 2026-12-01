@@ -51,7 +51,7 @@ def _iso(value: Any) -> str:
 def _json(raw: str, what: str) -> Any:
     try:
         return json.loads(raw)
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise services.spec.bad(f"{what} is not JSON.") from None
 
 

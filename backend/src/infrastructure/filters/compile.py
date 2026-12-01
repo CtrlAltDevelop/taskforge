@@ -29,7 +29,7 @@ LOOKUPS: Final = {"lt": "__lt", "lte": "__lte", "gt": "__gt", "gte": "__gte", "e
 def _shift(day: date, n: int, unit: str) -> date:
     try:
         return _move(day, n, unit)
-    except (OverflowError, ValueError):  # past the calendar's ends: stop at them
+    except OverflowError, ValueError:  # past the calendar's ends: stop at them
         return date.max if n > 0 else date.min
 
 

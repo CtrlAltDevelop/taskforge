@@ -84,7 +84,7 @@ def status_of(project: Project, status_id: str) -> Status:
     """``status_id`` as a status of ``project``, else a 400 (a foreign id is just unknown)."""
     try:
         return Status.objects.get(project=project, pk=status_id)
-    except (Status.DoesNotExist, ValidationError, ValueError, TypeError):
+    except Status.DoesNotExist, ValidationError, ValueError, TypeError:
         raise ApiError("That status does not exist in this project.") from None
 
 

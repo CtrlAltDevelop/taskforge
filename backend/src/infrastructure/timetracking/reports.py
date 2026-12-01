@@ -59,7 +59,7 @@ def _zone(name: str, offset_minutes: int = 0) -> Any:
         return timezone_(timedelta(minutes=offset_minutes))
     try:
         return ZoneInfo(name or "UTC")
-    except (ZoneInfoNotFoundError, ValueError):
+    except ZoneInfoNotFoundError, ValueError:
         raise _bad("Unknown time zone.") from None
 
 

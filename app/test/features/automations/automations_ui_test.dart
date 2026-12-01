@@ -125,6 +125,8 @@ void main() {
     await tester.enterText(key('rule-name'), 'Triage');
     await choose(tester, 'trigger-type', 'A status changes');
     await choose(tester, 'trigger-status', 'Done');
+    await tester.tap(key('node-if'));
+    await tester.pumpAndSettle();
     await tester.enterText(key('rule-condition'), 'priority = high');
     await tester.tap(key('add-action'));
     await tester.pumpAndSettle();
@@ -146,6 +148,67 @@ void main() {
     expect(find.text('Triage'), findsOneWidget);
   });
 
+  testWidgets('the canvas shows the settings of the node you pick', (
+    tester,
+  ) async {
+    await open(tester, FakeAutomationsClient());
+    await tester.tap(key('new-rule'));
+    await tester.pumpAndSettle();
+    expect(key('card-when'), findsOneWidget);
+    expect(key('node-then-0'), findsNothing);
+
+    await tester.tap(key('add-action'));
+    await tester.pumpAndSettle();
+    expect(key('node-then-0'), findsOneWidget);
+    expect(key('card-then-0'), findsOneWidget);
+    expect(key('card-when'), findsNothing);
+
+    await tester.tap(key('node-when'));
+    await tester.pumpAndSettle();
+    expect(key('card-when'), findsOneWidget);
+    expect(key('card-then-0'), findsNothing);
+
+    await tester.tap(key('node-then-0'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('action-remove-0'));
+    await tester.pumpAndSettle();
+    expect(key('node-then-0'), findsNothing);
+    expect(key('card-when'), findsOneWidget);
+  });
+
+  testWidgets('dragging an action node on the canvas reorders the actions', (
+    tester,
+  ) async {
+    await open(tester, FakeAutomationsClient());
+    await tester.tap(key('new-rule'));
+    await tester.pumpAndSettle();
+    for (final text in ['First', 'Second']) {
+      await tester.tap(key('add-action'));
+      await tester.pumpAndSettle();
+      await tester.enterText(key('action-text'), text);
+      await tester.pumpAndSettle();
+    }
+
+    final from = tester.getCenter(key('node-then-1'));
+    final to = tester.getCenter(key('node-then-0'));
+    await tester.timedDrag(
+      key('node-then-1'),
+      to - from,
+      const Duration(milliseconds: 400),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(of: key('node-then-0'), matching: find.text('Second')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: key('node-then-1'), matching: find.text('First')),
+      findsOneWidget,
+    );
+    expect(key('card-then-0'), findsOneWidget);
+  });
+
   testWidgets('builder blocks a bad condition and an incomplete action', (
     tester,
   ) async {
@@ -154,6 +217,8 @@ void main() {
     await tester.tap(key('new-rule'));
     await tester.pumpAndSettle();
     await tester.enterText(key('rule-name'), 'X');
+    await tester.tap(key('node-if'));
+    await tester.pumpAndSettle();
     await tester.enterText(key('rule-condition'), '(priority = high');
     await tester.pump();
     expect(find.text('A bracket is not closed.'), findsOneWidget);
@@ -399,6 +464,7 @@ void main() {
     await open(tester, fake, size: const Size(390, 800));
     await tester.tap(key('open-a1'));
     await tester.pumpAndSettle();
+    expect(key('node-when'), findsOneWidget);
     expect(key('card-when'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(key('rule-save'));
@@ -493,6 +559,8 @@ void main() {
     await tester.tap(key('new-rule'));
     await tester.pumpAndSettle();
 
+    await tester.tap(key('node-if'));
+    await tester.pumpAndSettle();
     await tester.enterText(key('rule-condition'), 'priority ? high');
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
@@ -502,6 +570,8 @@ void main() {
 
     // Saving asks again and refuses while the condition is wrong.
     await tester.enterText(key('rule-name'), 'X');
+    await tester.tap(key('node-when'));
+    await tester.pumpAndSettle();
     await choose(tester, 'trigger-type', 'A status changes');
     await choose(tester, 'trigger-status', 'Done');
     await tester.tap(key('add-action'));
@@ -514,6 +584,8 @@ void main() {
     expect(fake.created, isEmpty);
 
     // Fixed: it saves.
+    await tester.tap(key('node-if'));
+    await tester.pumpAndSettle();
     await tester.enterText(key('rule-condition'), 'priority = high');
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();

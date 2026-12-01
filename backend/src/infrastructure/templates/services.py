@@ -250,7 +250,7 @@ def create(
         raise ApiError("The kind must be 'task' or 'project'.")
     try:
         raw = json.loads(content_json or "{}")
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ApiError("The content is not JSON.") from None
     with transaction.atomic():
         return _store(
@@ -286,7 +286,7 @@ def update(
         if "content_json" in changes:
             try:
                 raw = json.loads(changes["content_json"] or "{}")
-            except (ValueError, RecursionError):
+            except ValueError, RecursionError:
                 raise ApiError("The content is not JSON.") from None
             row.content = content.clean(row.kind, raw)
             row.task_count = len(row.content["tasks"])

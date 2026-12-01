@@ -26,7 +26,7 @@ def when(value: Any) -> datetime | None:
             seconds = number / 1000 if number > 99_999_999_999 else number
             return datetime.fromtimestamp(seconds, tz=UTC)
         parsed = dateparser.parse(text)
-    except (ValueError, OverflowError, OSError, dateparser.ParserError):
+    except ValueError, OverflowError, OSError, dateparser.ParserError:
         return None
     if parsed is None:
         return None

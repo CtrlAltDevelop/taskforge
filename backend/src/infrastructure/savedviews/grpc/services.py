@@ -121,7 +121,7 @@ def _filter(config: dict[str, Any]) -> Any:
 def _filter_config(active: Any) -> dict[str, Any]:
     try:
         ast = json.loads(active.ast_json) if active.ast_json else None
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ApiError("The filter is not JSON.", title=ResponseTitle.VIEW_INVALID) from None
     return {"ast": ast, "saved_id": active.saved_id}
 

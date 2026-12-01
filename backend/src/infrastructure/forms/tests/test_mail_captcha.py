@@ -158,7 +158,7 @@ def test_configured_provider_verifies_against_its_endpoint(
         def __init__(self, body: bytes) -> None:
             self.body = body
 
-        def __enter__(self) -> "_Answer":
+        def __enter__(self) -> _Answer:
             return self
 
         def __exit__(self, *a: Any) -> None:

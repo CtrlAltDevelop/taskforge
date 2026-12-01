@@ -152,7 +152,7 @@ def csv_rows(text: io.TextIOBase) -> tuple[list[str], Iterator[tuple[int, list[s
     reader = csv.reader(lines(), delimiter=delimiter)
     try:
         header = [h.strip() for h in next(reader)]
-    except (StopIteration, csv.Error):
+    except StopIteration, csv.Error:
         raise refused("The file has no header row.") from None
 
     def rows() -> Iterator[tuple[int, list[str]]]:

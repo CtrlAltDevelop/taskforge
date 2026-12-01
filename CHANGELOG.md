@@ -4,6 +4,20 @@ All notable changes to TaskForge are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). The version lives in the `VERSION` file.
 
+## [1.0.1] - 2026-12-01
+
+### Changed
+- Build automation rules on a node canvas, with widget coverage for editing rules.
+- Refine the landing page's feature cards, 3D placement and pointer interactions, and
+  expand the README with badges, features and setup instructions.
+- Require Python 3.15, refresh backend and Flutter dependencies, and add a backend
+  lockfile for reproducible installs.
+- Use shared workflows for the quick backend and Flutter checks.
+
+### Fixed
+- Trigger release builds from version tags that match `VERSION`.
+- Compare documentation paths portably in backend tests.
+
 ## [1.0.0] - 2026-11-24
 
 First release. TaskForge is a free, self-hostable project and task manager that combines
@@ -79,4 +93,5 @@ Django (REST), gRPC and WebSocket.
 - There is no job queue yet (no Celery): run `make tick` every minute and `make purge`
   daily from cron.
 
+[1.0.1]: https://github.com/CtrlAltDevelop/taskforge/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/CtrlAltDevelop/taskforge/releases/tag/v1.0.0

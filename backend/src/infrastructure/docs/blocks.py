@@ -275,7 +275,7 @@ def clean(value: str, schema_version: int = 0) -> Cleaned:
         raise invalid(f"A page can be at most {MAX_BYTES // 1024 // 1024} MB.")
     try:
         raw = json.loads(value) if value.strip() else []
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise invalid("The blocks must be valid JSON.") from None
     if not isinstance(raw, list):
         raise invalid("The blocks must be a JSON array.")

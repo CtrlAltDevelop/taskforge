@@ -123,7 +123,7 @@ class RotatingRefreshToken(AbstractOAuthToken):
     def is_active(self) -> bool:
         return super().is_active and self.used_at is None and self.family.is_active
 
-    def mark_used(self, replacement: "RotatingRefreshToken", request_hash: str = "") -> None:
+    def mark_used(self, replacement: RotatingRefreshToken, request_hash: str = "") -> None:
         self.used_request_hash = request_hash
         self.used_at = timezone.now()
         self.replaced_by = replacement

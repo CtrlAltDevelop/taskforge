@@ -51,6 +51,7 @@ function renderRows() {
       el('span', { className: 'g', textContent: groupName[f.g] }),
     ]);
     const li = el('li', { className: 'row' }, [btn, el('p', { className: 'd', textContent: f.d })]);
+    li.dataset.g = f.g;
     btn.addEventListener('click', () => {
       const open = li.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
@@ -60,8 +61,9 @@ function renderRows() {
   $('#none').hidden = list.length > 0;
   $('#index-count').textContent = list.length;
 }
+const countOf = (id) => (id === 'all' ? FEATURES.length : FEATURES.filter((f) => f.g === id).length);
 $('#chips').append(...[{ id: 'all', label: 'All' }, ...GROUPS].map((g) => {
-  const b = el('button', { type: 'button', className: 'chip', textContent: g.label });
+  const b = el('button', { type: 'button', className: 'chip', innerHTML: `${g.label} <small>${countOf(g.id)}</small>` });
   b.setAttribute('aria-pressed', String(g.id === 'all'));
   b.dataset.id = g.id;
   b.addEventListener('click', () => {
@@ -72,6 +74,12 @@ $('#chips').append(...[{ id: 'all', label: 'All' }, ...GROUPS].map((g) => {
   return b;
 }));
 $('#q').addEventListener('input', (e) => { query = e.target.value; renderRows(); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; query = ''; renderRows(); e.target.blur(); } });
+addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || /input|textarea/i.test(document.activeElement.tagName)) return;
+  e.preventDefault();
+  $('#q').focus({ preventScroll: false });
+});
 renderRows();
 
 // device gallery

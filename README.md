@@ -1,5 +1,21 @@
 # TaskForge
 
+[![CI](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml)
+[![Release](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml)
+[![Pages](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/pages.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/pages.yml)
+[![GitHub release](https://img.shields.io/github/v/release/CtrlAltDevelop/taskforge)](https://github.com/CtrlAltDevelop/taskforge/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-6.1%2B-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Flutter](https://img.shields.io/badge/Flutter-app-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-%5E3.14-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![gRPC](https://img.shields.io/badge/gRPC-protobuf-244C5A?logo=grpc&logoColor=white)](https://grpc.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://ctrlaltdevelop.github.io/taskforge/)
+[![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/taskforge)](https://github.com/CtrlAltDevelop/taskforge/commits)
+
 A free, self-hostable alternative to **Jira** and **ClickUp** — no paywalled basics,
 fast, offline-capable, and consistent on web, mobile and desktop.
 
@@ -13,6 +29,45 @@ fast, offline-capable, and consistent on web, mobile and desktop.
 2. [docs/01-architecture.md](docs/01-architecture.md) — how the three transports fit together
 3. [docs/02-roadmap.md](docs/02-roadmap.md) — ordered list of phases
 4. [docs/phases/](docs/phases/) — one document per phase, one feature each
+
+## Features
+
+One feature per phase, documented in [docs/phases/](docs/phases/): workspaces, members and roles, projects, tasks
+with subtasks, dependencies and custom fields; list, board, calendar and timeline views; filters (TFQL) and global
+search; realtime sync; comments, attachments and notifications; time tracking, sprints, docs, automations,
+dashboards and an audit log; recurring tasks, import/export (Jira, ClickUp, CSV) and offline mode. See the
+[roadmap](docs/02-roadmap.md) for the status of each phase.
+
+## Quick start
+
+Needs Flutter, Python 3.12+ and, for the gRPC contracts, `brew install protobuf buf` and
+`dart pub global activate protoc_plugin 25.1.0`.
+
+```bash
+make setup      # backend venv + dependencies + .env, flutter pub get
+make run-lite   # no Docker: migrate, then REST (:8010) + gRPC (:50051) on SQLite
+make macos      # the Flutter app as a macOS desktop app (another terminal)
+```
+
+`make dev` starts Postgres, Redis and Envoy in Docker for the full stack, `make web` runs the web app in Chrome.
+All commands, ports and notes are in [AGENTS.md](AGENTS.md#commands).
+
+## Project structure
+
+```
+app/       Flutter client (web, Android, iOS, macOS, Windows, Linux)
+backend/   Django Ninja REST + gRPC + WebSocket
+deploy/    Docker Compose and Envoy for development and production
+landing/   the public website
+docs/      vision, architecture, roadmap and one document per phase
+```
+
+## Development
+
+```bash
+make check   # ruff, mypy, Django/migration/proto checks, dart format, flutter analyze
+make test    # pytest with coverage, flutter test --coverage
+```
 
 ## Screenshots
 

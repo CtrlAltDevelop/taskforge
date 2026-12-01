@@ -135,7 +135,7 @@ def start(
                     created_at=now,
                     updated_at=now,
                 )
-        except (IntegrityError, OperationalError):  # SQLite reports a lost race as "locked"
+        except IntegrityError, OperationalError:  # SQLite reports a lost race as "locked"
             if attempt == START_RETRIES - 1:  # another device keeps winning the race
                 raise ApiError("Could not start the timer. Try again.", status=409) from None
             continue

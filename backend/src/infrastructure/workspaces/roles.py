@@ -41,7 +41,7 @@ def visible_role(workspace: Workspace, role_id: str) -> Role:
     """A built-in or this workspace's role; any other id (another tenant's) is a 404."""
     try:
         pk = int(role_id)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise _no_such_role() from None
     role = Role.objects.filter(Q(workspace=workspace) | Q(workspace__isnull=True), pk=pk).first()
     if role is None:
