@@ -4,8 +4,8 @@ name: Release
 # GitHub release: Docker images (GHCR), web bundle, Android APK/AAB, Windows/Linux/macOS
 # installers and, only when the signing secrets exist, the iOS IPA.
 on:
-  pull_request:
-    branches: [main]
+  push:
+    tags: ["v*.*.*"]
 
 permissions:
   contents: write
