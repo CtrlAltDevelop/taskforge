@@ -47,7 +47,7 @@ dependencies = [
 # Social sign-in, for talking to the providers.
 oauth = ["httpx>=0.28,<1.0"]
 # The challenge store that survives a restart and reaches every worker.
-redis = ["redis>=8.2.0,<8.3"]  # fakeredis 2.40 breaks on redis 8.2 (`__closure__` in fakeredis/_clients)
+redis = ["redis>=8.2.0,<8.3"]
 # Authenticator-app second factors.
 # Object storage (S3, MinIO) for uploads; set DJANGO_S3_BUCKET in production.
 s3 = ["django-storages[s3]>=1.14,<2.0"]
@@ -66,7 +66,7 @@ sentry = ["sentry-sdk>=2.75.0,<3.0"]
 all = ["backend[oauth,redis,s3,totp,asgi,media]"]
 dev = [
   "backend[all]",
-  "fakeredis>=2.26,<3.0",
+  "fakeredis>=2.41,<3.0",  # 2.40 breaks on redis 8.2 (`__closure__` in fakeredis/_clients)
   # The committed *_pb2_grpc.py stubs embed the grpcio-tools version that wrote them, so
   # `manage.py protos --check` fails on any other one. Bump this and run `make protos` together.
   "grpcio-tools==1.85.1",
