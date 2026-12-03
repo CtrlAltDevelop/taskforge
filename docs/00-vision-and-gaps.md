@@ -29,11 +29,22 @@ available to everyone.
 | 17 | No audit trail on free tiers | Immutable audit log, free | 27 |
 | 18 | Automations limited by run count | Unlimited rule runs, with run history | 24 |
 
-## Non-goals (for now)
+## Scope after the parity review (2026-12-02)
 
 - Billing/subscriptions. This is free software.
-- AI features. Possible later; not part of the core roadmap.
-- Built-in chat app and whiteboards (comments + docs cover collaboration first).
+- The requested expansion target is native Jira Cloud and ClickUp capability
+  parity across their plans, including enterprise features, whiteboards and
+  optional AI. These are proposed future additions, not implemented promises;
+  see the [parity audit](04-jira-clickup-parity-audit.md) and roadmap.
+- Built-in task chat and channels/DMs already exist in phases 42–43. Whiteboards
+  remain a separate proposed feature.
+- Related Jira Service Management/Product Discovery capabilities and provider
+  integrations need their own feature inventories and phases. A generic API or
+  webhook does not make every connector available.
+- AI must be optional and support a documented provider/data-routing policy;
+  external model and other service costs are not eliminated by free software.
+  Commercial support contracts, competitor plan billing and contractual vendor
+  certifications/uptime promises are outside application feature parity.
 
 ## Success criteria
 

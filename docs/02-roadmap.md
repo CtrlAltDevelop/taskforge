@@ -57,7 +57,7 @@ Groups are just for reading — a phase is still exactly one feature.
 - **Phase 47** — implemented on `develop`: task detail as a centred modal (default; a full page on phones, an optional resizable side peek), fields and content on the left, the whole conversation with a pinned composer on the right (one column with sticky composer under 900 px), `task_detail.dart` split into `detail/` parts, `s`/`a`/`Esc`/`[`/`]`/`Cmd+Enter` in the action registry. Deviations and deferred items are listed in the phase doc.
 - **Phase 48** — implemented on `develop`: Home (greeting, Today, Assigned, Recent, Mentions and unread chat, Time this week, Pinned dashboards, getting-started checklist; each card has its own loading, empty, error and stale state; hide/reorder as a local pref), My work (`Home.MyWork`, shared filter bar), starter onboarding (Software team, Marketing, Bug tracker, Blank) with flagged sample tasks that one click removes, Pin to Home, a "What's new" dialog, `TfEmpty`/`TfError` with 15 SVG illustrations rolled out to every list/board/dashboard/doc/chat/inbox screen (with an inventory test), and 404, no-access, offline and maintenance pages (`MAINTENANCE_MODE`). Backend suite on SQLite and the Flutter suite pass. Not run: PostgreSQL (the 50k-task `Home.Summary` p95 passes on SQLite), `make integration`, a real browser or device. The fa/ar/ps text of 48 is machine-written and awaits native review. Known: `test_bulk` timing test fails on this machine with or without this phase.
 - **Phase 49** — implemented on `develop`: motion spec (100/160/240 ms, one ease-out curve; sheets, dialogs, toasts, menus, sliding tabs, skeletons, board drops, row insert and remove) with a Reduce motion setting; focus-trap, Esc and semantics tests; every screen on `Tf*` icons, radii and colours (no allow-list; `forbidden_literals_test` bans hex, `Colors.*`, `BorderRadius.circular`, `Icons.*`); `TfPage`/form/danger-zone components with Settings and admin restyled; old aliases removed; a 408-picture golden gate over every route (phone/desktop, light/dark, en/fa); `make perf`; release and accessibility checklists; README screenshots; `TaskForge` launch name and an Android adaptive icon. Flutter suite (3535) and analyze pass; macOS and web built and run, Android/iOS built only. Owner must test: Android phone and performance numbers (cold start <2 s on 5,000 tasks, 55 fps), Windows and Linux runs, VoiceOver and NVDA sign-off (`docs/accessibility-checklist.md`), native review of fa/ar/ps strings from 48–49, PostgreSQL runs (phase 48 Summary p95, full backend suite), `make integration`. Known: table row removal is a fade, not a collapse; AGP 9.1.1/Kotlin 2.4.10 need upgrading soon.
-- **Next:** none planned; all phases through 49 are built.
+- **Next:** reconcile the open verification/deferred work in the existing phases, then promote the next single-feature phase from the [Jira/ClickUp parity audit](04-jira-clickup-parity-audit.md). Phases through 49 are documented as implemented; that is not full competitor parity or complete release verification. The audit's proposed 50–59 sequence is a proposal, not yet phase specifications.
 
 ## A. Foundation
 - [00 Foundation: monorepo, dev env, CI, hello-world on every transport](phases/phase-00-foundation.md)
@@ -121,7 +121,7 @@ Groups are just for reading — a phase is still exactly one feature.
 - [43 Chat spaces (channels, groups, direct messages)](phases/phase-43-chat-spaces.md)
 
 ## I. Product UI and rebrand (release polish)
-Backend is feature-complete; these phases rebuild the interface to Jira/ClickUp quality. Do them in order.
+The original backend scope is implemented; these phases rebuild its interface. This does not imply full Jira/ClickUp feature parity. Do them in order.
 - [44 Design system and brand](phases/phase-44-design-system.md)
 - [45 App shell and navigation](phases/phase-45-app-shell-navigation.md)
 - [46 Work views: List, Board, Calendar, Timeline](phases/phase-46-work-views.md)
@@ -129,12 +129,30 @@ Backend is feature-complete; these phases rebuild the interface to Jira/ClickUp 
 - [48 Home, onboarding and empty states](phases/phase-48-home-onboarding-empty-states.md)
 - [49 Motion, accessibility and visual release QA](phases/phase-49-polish-motion-release-qa.md)
 
+## J. Proposed parity expansion
+
+The target now includes native Jira Cloud and ClickUp capabilities across their
+plans, including enterprise and optional AI. See the
+[2026-12-02 parity audit](04-jira-clickup-parity-audit.md) for the capability
+registers, implementation evidence, existing verification debt, proposed
+backlog and the first ten phase candidates.
+
+Begin with work-item types/epics, teams and granular permissions, guests,
+releases, location hierarchy and shared/calculated fields. Continue with
+cross-project planning/reporting, native integrations, collaborative knowledge,
+whiteboards, enterprise and AI. The audit separately records related Jira
+Service Management/Product Discovery tracks and the unassessed long tail.
+
+These are planning proposals. Promote one feature at a time using the phase
+template; resolve dependencies and assign final numbers then. Existing phase
+status and acceptance checkboxes are unchanged by the audit.
+
 ## Milestones
 
 | Milestone | Phases | You can… |
 |-----------|--------|----------|
 | M1 "Usable" | 00–06, 11 | Sign in, make a workspace/project, manage tasks in a list |
-| M2 "Jira-class" | 07–10, 12, 14, 16, 22 | Workflows, boards, queries, sprints, live sync |
-| M3 "ClickUp-class" | 13, 15, 17–21, 23–26 | All views, docs, automations, dashboards |
+| M2 "Agile foundation" | 07–10, 12, 14, 16, 22 | Workflows, boards, queries, sprints, live sync; not full Jira parity |
+| M3 "Work management foundation" | 13, 15, 17–21, 23–26 | Core views, docs, automations, dashboards; not all ClickUp capabilities |
 | M4 "Switch over" | 27–38 | Import from Jira/ClickUp, offline, deploy for a team |
 | M5 "Release-grade UI" | 44–49 | A branded, consistent, accessible app you would ship publicly |

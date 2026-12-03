@@ -29,6 +29,7 @@ fast, offline-capable, and consistent on web, mobile and desktop.
 2. [docs/01-architecture.md](docs/01-architecture.md) — how the three transports fit together
 3. [docs/02-roadmap.md](docs/02-roadmap.md) — ordered list of phases
 4. [docs/phases/](docs/phases/) — one document per phase, one feature each
+5. [docs/04-jira-clickup-parity-audit.md](docs/04-jira-clickup-parity-audit.md) — current Jira/ClickUp coverage, remaining gaps and proposed next phases
 
 ## Features
 
@@ -108,7 +109,7 @@ The same seeded workspace on an iPad Pro 13-inch in the Simulator, over native g
 | ![Sprints on iPad](docs/screenshots/ipad-sprints.png) | ![Dashboards on iPad](docs/screenshots/ipad-dashboards.png) | ![Chat on iPad](docs/screenshots/ipad-chat.png) |
 | ![Inbox on iPad](docs/screenshots/ipad-inbox.png) | ![My work on iPad](docs/screenshots/ipad-my-work.png) |  |
 
-Status: **planning complete; phase 00 (foundation) implemented.** See [AGENTS.md](AGENTS.md#commands) to run it.
+Status: **phases 00–49 (plus 13b) are documented as implemented; verification and deferred work remain.** This is not full Jira/ClickUp parity. See the [roadmap](docs/02-roadmap.md) and [parity audit](docs/04-jira-clickup-parity-audit.md) for the current scope and proposed expansion, and [AGENTS.md](AGENTS.md#commands) to run it.
 
 ## Licence
 
