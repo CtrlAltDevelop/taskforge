@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   quick-backend:
-    uses: CtrlAltDevelop/ci-workflows/.github/workflows/python-test.yml@v1.2.0
+    uses: CtrlAltDevelop/ci-workflows/.github/workflows/python-test.yml@v1.2.2
     permissions:
       contents: read
     with:
@@ -30,7 +30,7 @@ jobs:
         uv run --no-sync pytest src/infrastructure/common/tests --no-cov -q -x
 
   quick-app:
-    uses: CtrlAltDevelop/ci-workflows/.github/workflows/flutter-android.yml@v1.2.0
+    uses: CtrlAltDevelop/ci-workflows/.github/workflows/flutter-android.yml@v1.2.2
     permissions:
       contents: read
     with:
