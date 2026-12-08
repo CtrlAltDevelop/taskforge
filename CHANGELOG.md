@@ -4,6 +4,15 @@ All notable changes to TaskForge are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). The version lives in the `VERSION` file.
 
+## [1.0.2] - 2026-12-08
+
+### Changed
+- Refresh dependencies: grpc 5.2.1 (app), Django 6.1.4, django-unfold 0.111, argon2-cffi 25.1,
+  django-cors-headers 4.9, setuptools 84.2.1 (backend), and the shared Flutter Android workflow 1.2.0.
+
+### Documentation
+- Add the Jira/ClickUp parity audit and update the vision and roadmap.
+
 ## [1.0.1] - 2026-12-01
 
 ### Changed
