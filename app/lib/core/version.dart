@@ -2,7 +2,7 @@
 /// fallback is kept in step with the repository's VERSION file by `deploy/scripts/set-version.sh`.
 const clientVersion = String.fromEnvironment(
   'APP_VERSION',
-  defaultValue: '1.0.1',
+  defaultValue: '1.0.2',
 ); // VERSION
 
 /// `major.minor.patch[-pre]` parsed for comparison; null when [text] is not SemVer.
