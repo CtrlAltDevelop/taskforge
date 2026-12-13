@@ -7,10 +7,12 @@ refuse a file. The pixel cap stops a small file that expands into a huge image.
 
 import io
 import logging
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, BinaryIO, Final
 
 logger = logging.getLogger(__name__)
 
@@ -90,17 +92,43 @@ def _limit() -> None:  # runs in the child, before it execs: a cap on memory and
         pass
 
 
-def make_isolated(path: Path, mime: str) -> bytes | None:
+def make_isolated(path: Path, mime: str, source: BinaryIO | None = None) -> bytes | None:
     """``make`` in a child process with a memory cap and a deadline, so a hostile PDF or picture
     that crashes or hangs a decoder cannot take the web worker with it (and PDFium, which is not
-    thread-safe, never runs in two threads of this one)."""
+    thread-safe, never runs in two threads of this one).
+
+    ``source`` is the open handle of ``path`` when the caller holds one: on Windows a
+    ``NamedTemporaryFile`` cannot be opened a second time by name, so the child gets a copy read
+    from the handle."""
+    if sys.platform != "win32":
+        return _run_worker(path, mime)
+    with tempfile.TemporaryDirectory(prefix="thumb-") as folder:
+        copy = Path(folder) / "source"
+        try:
+            if source is None:
+                shutil.copyfile(path, copy)
+            else:
+                source.flush()
+                source.seek(0)
+                with copy.open("wb") as out:
+                    shutil.copyfileobj(source, out)
+                source.seek(0)
+        except OSError:
+            logger.warning("thumbnail source unreadable for %s", path.name)
+            return None
+        return _run_worker(copy, mime)
+
+
+def _run_worker(path: Path, mime: str) -> bytes | None:
+    # ``preexec_fn`` (the rlimit cap) does not exist on Windows: there only the deadline applies.
+    limits: dict[str, Any] = {} if sys.platform == "win32" else {"preexec_fn": _limit}
     try:
-        done = subprocess.run(  # noqa: S603 -- our own module, fixed arguments
+        done = subprocess.run(  # noqa: S603, PLW1509 -- our own module, fixed arguments
             [sys.executable, "-I", __file__, str(path), mime],  # run as a script: no package needed
             capture_output=True,
             timeout=WORKER_SECONDS,
             check=False,
-            preexec_fn=_limit,  # noqa: PLW1509
+            **limits,
         )
     except (subprocess.SubprocessError, OSError):  # a timeout, or the child failing to start
         logger.warning("thumbnail worker failed for %s", path.name)
