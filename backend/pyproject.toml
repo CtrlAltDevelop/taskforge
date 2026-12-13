@@ -7,7 +7,7 @@ name = "backend"
 version = "1.0.2"
 description = "A production-oriented Django Ninja API"
 readme = "README.md"
-requires-python = ">=3.15"
+requires-python = ">=3.12"
 
 # The base install runs the API and issues signed credentials. cryptography is
 # here rather than in an extra because any token mode installs oauth_core, whose
@@ -26,15 +26,15 @@ requires-python = ">=3.15"
 dependencies = [
   # Argon2 is the first password hasher (see PASSWORD_HASHERS in settings/base.py).
   "argon2-cffi>=25.1.0,<26.0",
-  "cryptography>=45,<51",
+  "cryptography>=51.0.1,<52",
   "Django>=6.1.4,<7.0",
   "celery[redis]>=5.4,<6.0",
   "django-cors-headers>=4.9.0,<5.0",
-  "django-redis>=5.4,<7.0",
+  "django-redis>=7.0.0,<8.0",
   "psycopg[binary]>=3.2,<4.0",
   "django-ninja>=1.8.0,<2.0",
   "django-socio-grpc>=0.25,<1.0",
-  "django-unfold>=0.111.0,<1.0",
+  "django-unfold>=0.110.1,<1.0",
   "PyJWT>=2.10,<3.0",
   "python-dotenv>=1.1,<2.0",
   # Recurring tasks: RRULE expansion, and the time-zone database a slim image does not ship.
@@ -60,16 +60,16 @@ totp = ["pyotp>=2.9,<3.0"]
 asgi = ["uvicorn>=0.52,<1.0", "watchfiles>=1.3.0,<2.0", "websockets>=15,<18"]
 # Thumbnails of images (Pillow) and of the first page of a PDF (pypdfium2). Without them uploads
 # still work; there is just no thumbnail.
-media = ["pillow>=11,<13", "pypdfium2>=5.15.2,<6.0"]
+media = ["pillow>=13.0.0,<14", "pypdfium2>=5.15.2,<6.0"]
 # Error reporting to Sentry or a compatible service (DJANGO_SENTRY_DSN).
-sentry = ["sentry-sdk>=2.75.0,<3.0"]
+sentry = ["sentry-sdk>=3.1.0,<4.0"]
 all = ["backend[oauth,redis,s3,totp,asgi,media]"]
 dev = [
   "backend[all]",
   "fakeredis>=2.41,<3.0",  # 2.40 breaks on redis 8.2 (`__closure__` in fakeredis/_clients)
   # The committed *_pb2_grpc.py stubs embed the grpcio-tools version that wrote them, so
   # `manage.py protos --check` fails on any other one. Bump this and run `make protos` together.
-  "grpcio-tools==1.85.1",
+  "grpcio-tools==1.86.0",
   "mypy>=1.15",
   # Type stubs for the generated protobuf messages, so a misspelled field is a
   # type error rather than an AttributeError raised while answering a call.
@@ -90,7 +90,7 @@ testpaths = ["src"]
 addopts = "--strict-markers --strict-config"
 
 [tool.ruff]
-target-version = "py315"
+target-version = "py312"
 line-length = 100
 src = ["src"]
 # Written by protoc, byte for byte, every time `manage.py protos` runs. The
@@ -112,7 +112,7 @@ ignore = ["DJ001"]
 known-first-party = ["apps", "config", "infrastructure"]
 
 [tool.mypy]
-python_version = "3.15"
+python_version = "3.12"
 plugins = []
 check_untyped_defs = true
 disallow_untyped_defs = true
