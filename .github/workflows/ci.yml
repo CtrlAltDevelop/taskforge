@@ -38,4 +38,4 @@ jobs:
     with:
       working-directory: app
       # pinned: formatter output changes between releases
-      flutter-version: "3.50.0"
+      flutter-version: "3.50.3"
