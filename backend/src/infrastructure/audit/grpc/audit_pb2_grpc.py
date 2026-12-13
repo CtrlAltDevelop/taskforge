@@ -5,7 +5,7 @@ import warnings
 
 from infrastructure.audit.grpc import audit_pb2 as infrastructure_dot_audit_dot_grpc_dot_audit__pb2
 
-GRPC_GENERATED_VERSION = '1.85.1'
+GRPC_GENERATED_VERSION = '1.86.0'
 GRPC_VERSION = grpc.__version__
 _version_not_supported = False
 
