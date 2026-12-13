@@ -359,7 +359,9 @@ def complete(actor: Any, session_id: str) -> Attachment:
                 _discard(session)
             raise problem
         thumbnail = (
-            thumbs.make_isolated(Path(tmp.name), found.mime) if found.thumbnailable else None
+            thumbs.make_isolated(Path(tmp.name), found.mime, source=tmp)
+            if found.thumbnailable
+            else None
         )
         tmp.seek(0)
         stored = _keep(blob_key(workspace_id, sha256), File(tmp), size)
