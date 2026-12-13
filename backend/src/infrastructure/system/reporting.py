@@ -5,8 +5,23 @@ a DSN nothing is imported; with a DSN but no SDK the process logs one warning an
 """
 
 import logging
+from typing import Any
 
 logger = logging.getLogger(__name__)
+
+
+_DENY_TERMS = ["forwarded", "-ip", "remote-", "via", "-user"]
+_DENY_IDENTITY: dict[str, Any] = {"mode": "denylist", "terms": _DENY_TERMS}
+_PRIVATE_DATA_COLLECTION: Any = {
+    "user_info": False,
+    "http_bodies": [],
+    "graphql": {"document": False, "variables": False},
+    "database_query_data": False,
+    "queues": False,
+    "http_headers": {"request": _DENY_IDENTITY},
+    "cookies": _DENY_IDENTITY,
+    "url_query_params": _DENY_IDENTITY,
+}
 
 
 def init_error_reporting(
@@ -26,6 +41,6 @@ def init_error_reporting(
         release=release,
         traces_sample_rate=traces_sample_rate,
         # Never send request bodies, cookies or user details: tasks and comments are private.
-        send_default_pii=False,
+        data_collection=_PRIVATE_DATA_COLLECTION,
     )
     return True
