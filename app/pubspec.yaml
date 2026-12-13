@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.2+1
 
 environment:
-  sdk: ^3.14.0
+  sdk: ^3.14.3
+  flutter: ">=3.50.3"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -158,3 +159,12 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Force latest where SDK pins or transitive constraints would hold packages back.
+# Not forced: cross_file 0.4 / desktop_drop 0.9 (image_picker and file_picker
+# still build against cross_file 0.3's XFile and fail to compile on 0.4).
+dependency_overrides:
+  dbus: ^0.8.1
+  material_color_utilities: ^0.13.1
+  test_api: ^0.7.16
+  xml: ^7.2.0
