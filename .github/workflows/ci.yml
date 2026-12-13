@@ -20,7 +20,7 @@ jobs:
       contents: read
     with:
       working-directory: backend
-      python-version: "3.15"
+      python-version: "3.15.3"
       install: uv venv && uv pip install -e '.[dev]'
       timeout-minutes: 10
       env: |
