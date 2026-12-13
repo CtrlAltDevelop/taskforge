@@ -38,7 +38,7 @@ dependencies = [
   "PyJWT>=2.10,<3.0",
   "python-dotenv>=1.1,<2.0",
   # Recurring tasks: RRULE expansion, and the time-zone database a slim image does not ship.
-  "python-dateutil>=2.9,<3.0",
+  "python-dateutil>=2.9",
   "tzdata>=2024.1",
   "strawberry-graphql-django>=0.96.3,<1.0",
 ]
@@ -78,6 +78,14 @@ dev = [
   "pytest-cov>=7.1.0",
   "pytest-django>=4.11",
   "ruff>=0.11",
+]
+
+[tool.uv]
+override-dependencies = [
+  # kombu 5.7.0 pins packaging==26.3; kombu main no longer imports packaging.
+  "packaging>=26.4",
+  # botocore (<3.0.0) and celery (==2.9.0.post0) cap python-dateutil.
+  "python-dateutil>=4.0.0",
 ]
 
 [tool.setuptools.packages.find]
