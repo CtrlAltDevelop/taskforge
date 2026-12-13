@@ -52,6 +52,8 @@ switch. Giving both the same ``is_active`` boolean would mean answering "why is
 this page not live?" by checking three unrelated things.
 """
 
+from __future__ import annotations
+
 import uuid
 from datetime import date, datetime, timedelta
 from decimal import Decimal

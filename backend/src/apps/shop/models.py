@@ -75,6 +75,8 @@ releases -- because two shoppers reaching a checkout page for the last one in
 stock must not both succeed.
 """
 
+from __future__ import annotations
+
 import uuid
 from datetime import datetime
 from decimal import Decimal

@@ -1,5 +1,7 @@
 """Submitter emails (locmem outbox), CAPTCHA with a mocked verifier, and the submit flood limit."""
 
+from __future__ import annotations
+
 import json
 from typing import Any
 

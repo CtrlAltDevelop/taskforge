@@ -1,5 +1,7 @@
 """Access/refresh pairs with rotation ancestry and replay detection."""
 
+from __future__ import annotations
+
 import uuid
 
 from django.conf import settings

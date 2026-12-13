@@ -66,6 +66,8 @@ configuration an administrator edits, and they live in
 :mod:`apps.wallet.catalog`, priced by :mod:`apps.wallet.charges`.
 """
 
+from __future__ import annotations
+
 import uuid
 from decimal import Decimal
 from typing import Any

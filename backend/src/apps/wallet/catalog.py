@@ -41,6 +41,8 @@ charge, and :meth:`MethodFee.clean` refuses the row rather than letting an
 administrator quietly tax an internal transfer. See :attr:`MethodSpec.chargeable`.
 """
 
+from __future__ import annotations
+
 import uuid
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any

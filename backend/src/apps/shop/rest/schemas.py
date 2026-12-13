@@ -16,6 +16,8 @@ shape would make the OpenAPI document longer, the generated clients worse, and
 would have to be edited the first time a shop invents a new kind of attribute.
 """
 
+from __future__ import annotations
+
 from datetime import datetime
 from decimal import Decimal
 from typing import Any

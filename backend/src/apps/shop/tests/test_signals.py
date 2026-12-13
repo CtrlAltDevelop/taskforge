@@ -5,6 +5,8 @@ so the property worth asserting is the count. An order announced twice is an
 order some listener pays for twice.
 """
 
+from __future__ import annotations
+
 from typing import Any
 
 import pytest

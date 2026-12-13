@@ -45,6 +45,8 @@ should see "an agent resolved this", and should not see who it was reassigned
 between.
 """
 
+from __future__ import annotations
+
 import secrets
 import uuid
 from collections.abc import Iterable

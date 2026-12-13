@@ -7,6 +7,8 @@ copied) and ``README.md`` (the schema). A workspace export is one such folder pe
 ``workspace.json``. Everything is written as a stream, a batch of tasks at a time.
 """
 
+from __future__ import annotations
+
 import csv
 import io
 import json

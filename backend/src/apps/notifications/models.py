@@ -30,6 +30,8 @@ existence is no longer the read state -- ``read_at`` is, and it is nullable so
 that reading can be undone and so that dismissing does not imply reading.
 """
 
+from __future__ import annotations
+
 import uuid
 from collections.abc import Iterable
 from typing import Any

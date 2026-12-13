@@ -43,6 +43,8 @@ connection that already has the others. Both implementations therefore accept
 :meth:`add` at any time, including from another task.
 """
 
+from __future__ import annotations
+
 import asyncio
 import json
 import threading

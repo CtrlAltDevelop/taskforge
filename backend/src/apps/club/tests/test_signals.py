@@ -5,6 +5,8 @@ congratulate somebody on a level-up that then rolled back. `level_changed` is
 the one an integration actually wants, so it is the one with the most tests.
 """
 
+from __future__ import annotations
+
 from typing import Any
 
 import pytest

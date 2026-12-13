@@ -7,6 +7,8 @@ would make the OpenAPI document longer, the generated clients worse, and would
 have to be edited every time an editor invents a use for the ``meta`` object.
 """
 
+from __future__ import annotations
+
 from datetime import datetime
 from typing import Any
 

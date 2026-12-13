@@ -6,6 +6,8 @@ signal must never fire for a movement that was rolled back, and a receiver that
 raises must not undo the money that already moved.
 """
 
+from __future__ import annotations
+
 from decimal import Decimal
 from typing import Any
 
