@@ -4,7 +4,7 @@
 # so one image works for every deployment.
 # Flutter is cloned at an exact tag (the prebuilt images lag behind the SDK range in
 # app/pubspec.yaml); keep FLUTTER_VERSION in step with it.
-FROM debian:bookworm-slim AS build
+FROM debian:trixie-slim AS build
 ARG FLUTTER_VERSION=3.50.3
 RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates unzip xz-utils \
  && rm -rf /var/lib/apt/lists/* \
