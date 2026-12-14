@@ -1,5 +1,7 @@
 # TaskForge
 
+**▶ [Live site](https://ctrlaltdevelop.github.io/taskforge/)** — explore every feature in 3D.
+
 [![CI](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml)
 [![Release](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml)
 [![Pages](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/pages.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/pages.yml)
@@ -19,7 +21,6 @@
 A free, self-hostable alternative to **Jira** and **ClickUp** — no paywalled basics,
 fast, offline-capable, and consistent on web, mobile and desktop.
 
-- **Website:** <https://ctrlaltdevelop.github.io/taskforge/>
 - **Client:** Flutter (web, mobile, desktop)
 - **Backend:** Django Ninja (REST) + gRPC (typed data/streaming) + WebSocket (realtime)
 
