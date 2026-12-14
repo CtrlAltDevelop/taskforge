@@ -56,7 +56,7 @@ dependencies:
   fixnum: ^1.1.1
   flutter_local_notifications: ^23.0.4
   app_badge_plus: ^1.4.0
-  drift: ^2.35.4
+  drift: ^2.36.0
   path_provider: ^2.1.6
   path: ^1.9.1
   qr: ^4.0.1
