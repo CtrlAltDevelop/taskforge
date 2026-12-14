@@ -1144,10 +1144,10 @@ packages:
     dependency: "direct main"
     description:
       name: safe_json_cast
-      sha256: "70cecc0bb46608dda0cd24707e1186674838ff85c7d70ca3bec4c2c4f8c2293b"
+      sha256: "6a0fab98fa1527cf43c0e1d07ea0a575a3327e09c2717c5dae318a8db5118fcd"
       url: "https://pub.dev"
     source: hosted
-    version: "1.4.0"
+    version: "1.4.1"
   shelf:
     dependency: transitive
     description:
