@@ -45,7 +45,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Social sign-in, for talking to the providers.
-oauth = ["httpx>=0.28,<1.0"]
+oauth = ["httpx>=0.29.0,<1.0"]
 # The challenge store that survives a restart and reaches every worker.
 redis = ["redis>=8.2.0,<8.3"]
 # Authenticator-app second factors.
