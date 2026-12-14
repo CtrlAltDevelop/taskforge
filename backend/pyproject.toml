@@ -26,7 +26,7 @@ requires-python = ">=3.15"
 dependencies = [
   # Argon2 is the first password hasher (see PASSWORD_HASHERS in settings/base.py).
   "argon2-cffi>=25.1.0,<26.0",
-  "cryptography>=45,<51",
+  "cryptography>=51.0.1,<52",
   "Django>=6.1.4,<7.0",
   "celery[redis]>=5.4,<6.0",
   "django-cors-headers>=4.9.0,<5.0",
