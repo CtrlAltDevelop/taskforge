@@ -1,6 +1,6 @@
 # TaskForge
 
-**▶ [Live site](https://ctrlaltdevelop.github.io/taskforge/)** — explore every feature in 3D.
+**▶ [Live site](https://ctrlaltdev.me/taskforge/)** — explore every feature in 3D.
 
 [![CI](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/ci.yml)
 [![Release](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml/badge.svg)](https://github.com/CtrlAltDevelop/taskforge/actions/workflows/release.yml)
@@ -15,7 +15,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](https://redis.io/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
-[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://ctrlaltdevelop.github.io/taskforge/)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://ctrlaltdev.me/taskforge/)
 [![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/taskforge)](https://github.com/CtrlAltDevelop/taskforge/commits)
 
 A free, self-hostable alternative to **Jira** and **ClickUp** — no paywalled basics,

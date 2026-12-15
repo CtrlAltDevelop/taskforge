@@ -1,7 +1,7 @@
 # Publishing the landing page
 
 `landing/` is a static site. `.github/workflows/pages.yml` deploys it to
-https://ctrlaltdevelop.github.io/taskforge/ with GitHub Actions, with no
+https://ctrlaltdev.me/taskforge/ with GitHub Actions, with no
 `gh-pages` branch.
 
 ## When it deploys
